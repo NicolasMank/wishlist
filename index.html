@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wishlist de Navidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF3F0;--card:#fff;--pine:#1F4D3A;--berry:#B3263E;--gold:#D9A441;--ink:#1B2A24;--mute:#5E6E66;--line:#D5DFD9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Nunito,system-ui,sans-serif}
+header{background:var(--pine);color:#fff;text-align:center;padding:48px 20px 64px;border-bottom:6px solid var(--gold)}
+h1{font:800 clamp(34px,7vw,52px)/1.1 Fraunces,Georgia,serif;margin:0 0 10px}
+header p{margin:0 auto;max-width:460px;color:#CFE3D8}
+main{max-width:640px;margin:-36px auto 60px;padding:0 16px}
+.card{background:var(--card);border-radius:18px;padding:24px;box-shadow:0 8px 24px rgba(31,77,58,.12);margin-bottom:16px}
+label{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+.opt{font-weight:400;color:var(--mute)}
+input,select{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--pine)}
+.gift{position:relative}
+.gift h2{font:600 20px Fraunces,Georgia,serif;margin:0 0 14px;color:var(--pine)}
+.row{display:grid;gap:14px;margin-bottom:14px}
+.two{grid-template-columns:1fr 1fr}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+.remove{position:absolute;top:18px;right:18px;background:none;border:0;color:var(--berry);font:700 14px Nunito,sans-serif;cursor:pointer}
+.add{width:100%;background:#fff;color:var(--pine);border:2px dashed var(--pine);border-radius:14px;padding:14px;font:700 16px Nunito,sans-serif;cursor:pointer;margin-bottom:16px}
+.add:hover{background:#E4EEE8}
+.send{width:100%;background:var(--berry);color:#fff;border:0;border-radius:14px;padding:16px;font:700 18px Nunito,sans-serif;cursor:pointer}
+.send:hover{background:#971F34}
+.send:disabled{opacity:.6;cursor:wait}
+.msg{text-align:center;padding:40px 24px}
+.msg h2{font:800 30px Fraunces,Georgia,serif;color:var(--pine);margin:0 0 8px}
+.err{color:var(--berry);font-weight:600;text-align:center;margin:12px 0 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>Mi wishlist de Navidad</h1>
+  <p>Cuéntame qué te gustaría recibir. Puedes agregar todos los regalos que quieras.</p>
+</header>
+<main>
+  <form id="form" novalidate>
+    <div class="card">
+      <label for="nombre">Tu nombre</label>
+      <input id="nombre" autocomplete="name" placeholder="Por ejemplo: Camila" required>
+    </div>
+    <div id="gifts"></div>
+    <button type="button" class="add" id="add">+ Agregar otro regalo</button>
+    <button type="submit" class="send" id="send">Enviar mi wishlist</button>
+    <p class="err" id="err" hidden></p>
+  </form>
+  <div class="card msg" id="done" hidden>
+    <h2>¡Listo, gracias!</h2>
+    <p>Tu wishlist ya llegó. Si quieres agregar más regalos, vuelve a abrir el link.</p>
+  </div>
+</main>
+
+<script>
+// Pega aquí la URL que te entrega Google Apps Script (paso 3 de la guía)
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx886Tm4JSGG0M5yRnFHCchJs-RvT6UG6PmI3D5gtJcKRR9ZjAGpdFDd6tt_j7d-NQFCg/exec";
+
+const gifts = document.getElementById("gifts");
+const tpl = () => `
+<div class="card gift">
+  <h2></h2>
+  <button type="button" class="remove">Quitar</button>
+  <div class="row">
+    <div><label>¿Qué te gustaría?</label><input class="regalo" placeholder="Por ejemplo: zapatillas blancas"></div>
+  </div>
+  <div class="row two">
+    <div><label>Prioridad</label>
+      <select class="prio">
+        <option value="1 - Lo quiero mucho">Lo quiero mucho</option>
+        <option value="2 - Me encantaría" selected>Me encantaría</option>
+        <option value="3 - Si se puede">Si se puede</option>
+      </select></div>
+    <div><label>Talla <span class="opt">(si es ropa)</span></label><input class="talla" placeholder="Por ejemplo: M o 38"></div>
+  </div>
+  <div class="row"><div><label>Link <span class="opt">(opcional)</span></label><input class="link" type="url" inputmode="url" placeholder="https://..."></div></div>
+</div>`;
+
+function renumber(){
+  [...gifts.children].forEach((g,i)=>{
+    g.querySelector("h2").textContent = "Regalo " + (i+1);
+    g.querySelector(".remove").hidden = gifts.children.length === 1;
+  });
+}
+function addGift(){
+  gifts.insertAdjacentHTML("beforeend", tpl());
+  renumber();
+}
+gifts.addEventListener("click", e=>{
+  if(e.target.classList.contains("remove")){ e.target.closest(".gift").remove(); renumber(); }
+});
+document.getElementById("add").onclick = ()=>{
+  addGift();
+  gifts.lastElementChild.querySelector(".regalo").focus();
+};
+addGift();
+
+document.getElementById("form").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const err = document.getElementById("err"), btn = document.getElementById("send");
+  err.hidden = true;
+  const nombre = document.getElementById("nombre").value.trim();
+  const items = [...gifts.children].map(g=>({
+    regalo: g.querySelector(".regalo").value.trim(),
+    prioridad: g.querySelector(".prio").value,
+    talla: g.querySelector(".talla").value.trim(),
+    link: g.querySelector(".link").value.trim()
+  })).filter(i=>i.regalo);
+  if(!nombre){ err.textContent = "Escribe tu nombre para continuar."; err.hidden = false; return; }
+  if(!items.length){ err.textContent = "Agrega al menos un regalo."; err.hidden = false; return; }
+  items.sort((a,b)=>a.prioridad.localeCompare(b.prioridad));
+  btn.disabled = true; btn.textContent = "Enviando...";
+  try{
+    await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({nombre,items})});
+    document.getElementById("form").hidden = true;
+    document.getElementById("done").hidden = false;
+    window.scrollTo({top:0,behavior:"smooth"});
+  }catch(_){
+    err.textContent = "No se pudo enviar. Revisa tu conexión e intenta de nuevo.";
+    err.hidden = false; btn.disabled = false; btn.textContent = "Enviar mi wishlist";
+  }
+});
+</script>
+</body>
+</html>
