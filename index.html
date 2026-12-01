@@ -10,40 +10,61 @@
 :root{--bg:#EEF3F0;--card:#fff;--pine:#1F4D3A;--berry:#B3263E;--gold:#D9A441;--ink:#1B2A24;--mute:#5E6E66;--line:#D5DFD9}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Nunito,system-ui,sans-serif}
-header{background:var(--pine);color:#fff;text-align:center;padding:48px 20px 64px;border-bottom:6px solid var(--gold)}
-h1{font:800 clamp(34px,7vw,52px)/1.1 Fraunces,Georgia,serif;margin:0 0 10px}
-header p{margin:0 auto;max-width:460px;color:#CFE3D8}
-main{max-width:640px;margin:-36px auto 60px;padding:0 16px}
-.card{background:var(--card);border-radius:18px;padding:24px;box-shadow:0 8px 24px rgba(31,77,58,.12);margin-bottom:16px}
+header{position:relative;overflow:hidden;background:var(--pine);color:#fff;text-align:center;padding:28px 20px 96px;border-bottom:6px solid var(--gold)}
+.tree{width:76px;height:auto;display:block;margin:0 auto 6px;position:relative}
+h1{position:relative;font:800 clamp(34px,7vw,52px)/1.1 Fraunces,Georgia,serif;margin:0 0 10px}
+header p{position:relative;margin:0 auto;max-width:460px;color:#CFE3D8}
+.garland{position:absolute;left:0;bottom:44px;width:100%;height:36px}
+.flake{position:absolute;top:-24px;color:#fff;opacity:.75;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(420px) rotate(180deg)}}
+@media(prefers-reduced-motion:reduce){.flake{display:none}}
+main{max-width:640px;margin:-36px auto 40px;padding:0 16px;position:relative}
+.card{background:var(--card);border-radius:18px;padding:24px;box-shadow:0 8px 24px rgba(31,77,58,.12);margin-bottom:16px;position:relative;overflow:hidden}
+.gift::before,.who::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:repeating-linear-gradient(135deg,var(--berry) 0 12px,#fff 12px 24px)}
+.gift,.who{padding-top:30px}
 label{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
 .opt{font-weight:400;color:var(--mute)}
 input,select{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 input:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--pine)}
-.gift{position:relative}
 .gift h2{font:600 20px Fraunces,Georgia,serif;margin:0 0 14px;color:var(--pine)}
 .row{display:grid;gap:14px;margin-bottom:14px}
 .two{grid-template-columns:1fr 1fr}
 @media(max-width:520px){.two{grid-template-columns:1fr}}
-.remove{position:absolute;top:18px;right:18px;background:none;border:0;color:var(--berry);font:700 14px Nunito,sans-serif;cursor:pointer}
+.remove{position:absolute;top:22px;right:18px;background:none;border:0;color:var(--berry);font:700 14px Nunito,sans-serif;cursor:pointer}
 .add{width:100%;background:#fff;color:var(--pine);border:2px dashed var(--pine);border-radius:14px;padding:14px;font:700 16px Nunito,sans-serif;cursor:pointer;margin-bottom:16px}
 .add:hover{background:#E4EEE8}
 .send{width:100%;background:var(--berry);color:#fff;border:0;border-radius:14px;padding:16px;font:700 18px Nunito,sans-serif;cursor:pointer}
 .send:hover{background:#971F34}
 .send:disabled{opacity:.6;cursor:wait}
 .msg{text-align:center;padding:40px 24px}
-.msg h2{font:800 30px Fraunces,Georgia,serif;color:var(--pine);margin:0 0 8px}
+.msg .big{font-size:56px;line-height:1}
+.msg h2{font:800 30px Fraunces,Georgia,serif;color:var(--pine);margin:10px 0 8px}
 .err{color:var(--berry);font-weight:600;text-align:center;margin:12px 0 0}
+footer{text-align:center;color:var(--mute);padding:0 20px 40px;font-size:15px}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header>
-  <h1>Mi wishlist de Navidad</h1>
+  <svg class="tree" viewBox="0 0 80 96" aria-hidden="true">
+    <polygon points="40,2 44,14 57,14 47,22 51,34 40,27 29,34 33,22 23,14 36,14" fill="#D9A441"/>
+    <polygon points="40,18 62,48 18,48" fill="#3E9468"/>
+    <polygon points="40,34 68,68 12,68" fill="#35825A"/>
+    <polygon points="40,50 74,86 6,86" fill="#2D7050"/>
+    <rect x="35" y="86" width="10" height="10" fill="#8A5A2B"/>
+    <circle cx="36" cy="44" r="3" fill="#B3263E"/><circle cx="46" cy="60" r="3" fill="#D9A441"/>
+    <circle cx="30" cy="72" r="3" fill="#fff"/><circle cx="50" cy="78" r="3" fill="#B3263E"/><circle cx="38" cy="62" r="3" fill="#fff"/>
+  </svg>
+  <h1>Mi Wishlist de Navidad</h1>
   <p>Cuéntame qué te gustaría recibir. Puedes agregar todos los regalos que quieras.</p>
+  <svg class="garland" aria-hidden="true"><defs><pattern id="g" width="120" height="36" patternUnits="userSpaceOnUse">
+    <path d="M0 4 Q60 34 120 4" fill="none" stroke="#CFE3D8" stroke-width="2"/>
+    <circle cx="30" cy="22" r="5" fill="#B3263E"/><circle cx="60" cy="27" r="5" fill="#D9A441"/><circle cx="90" cy="22" r="5" fill="#fff"/>
+  </pattern></defs><rect width="100%" height="36" fill="url(#g)"/></svg>
 </header>
 <main>
   <form id="form" novalidate>
-    <div class="card">
+    <div class="card who">
       <label for="nombre">Tu nombre</label>
       <input id="nombre" autocomplete="name" placeholder="Por ejemplo: Billie Eilish" required>
     </div>
@@ -53,13 +74,15 @@ input:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outl
     <p class="err" id="err" hidden></p>
   </form>
   <div class="card msg" id="done" hidden>
+    <div class="big">🎄</div>
     <h2>¡Listo, gracias!</h2>
-    <p>Tu wishlist ya llegó. Si quieres agregar más regalos, vuelve a abrir el link.</p>
+    <p>Tu wishlist ya llegó <3. Si quieres agregar más regalos, vuelve a abrir el link.</p>
   </div>
 </main>
+<footer>Felices fiestas 🎁</footer>
 
 <script>
-// Pega aquí la URL que te entrega Google Apps Script (paso 3 de la guía)
+// Pega aquí la URL que te entrega Google Apps Script
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzM0oS5lbkHhKmKmjcb7wGonS39RetxPrj9nIi5E11L_L6G1rnmwIMlEK5z1dedJ2Yydw/exec";
 
 const gifts = document.getElementById("gifts");
@@ -84,7 +107,7 @@ const tpl = () => `
 
 function renumber(){
   [...gifts.children].forEach((g,i)=>{
-    g.querySelector("h2").textContent = "Regalo " + (i+1);
+    g.querySelector("h2").textContent = "🎁 Regalo " + (i+1);
     g.querySelector(".remove").hidden = gifts.children.length === 1;
   });
 }
@@ -126,6 +149,21 @@ document.getElementById("form").addEventListener("submit", async e=>{
     err.hidden = false; btn.disabled = false; btn.textContent = "Enviar mi wishlist";
   }
 });
+
+// Nieve del encabezado
+try{
+  const h = document.querySelector("header");
+  for(let i=0;i<26;i++){
+    const f = document.createElement("span");
+    f.className = "flake";
+    f.textContent = i%3 ? "❄" : "•";
+    f.style.left = Math.random()*100+"%";
+    f.style.fontSize = (10+Math.random()*14)+"px";
+    f.style.animationDuration = (7+Math.random()*8)+"s";
+    f.style.animationDelay = (-Math.random()*12)+"s";
+    h.appendChild(f);
+  }
+}catch(_){}
 </script>
 </body>
 </html>
